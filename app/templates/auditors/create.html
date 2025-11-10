@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Create Auditor - Audit Manager{% endblock %}
+{% block content %}
+<h1>Create Auditor</h1>
+<div class="card"><div class="card-body">
+<form method="POST">
+    <div class="mb-3"><label>Employee</label><select class="form-select" name="employee_id" required><option value="">Select...</option>{% for e in employees %}<option value="{{ e.id }}">{{ e.full_name }}</option>{% endfor %}</select></div>
+    <div class="mb-3"><label>Date Trained</label><input type="date" class="form-control" name="date_trained"></div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+</div></div>
+{% endblock %}

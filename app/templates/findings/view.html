@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ finding.finding_reference }} - Audit Manager{% endblock %}
+{% block content %}
+<h1>{{ finding.finding_reference }}</h1>
+<div class="card mb-3"><div class="card-body">
+<p><strong>Description:</strong> {{ finding.finding_description }}</p>
+<p><strong>Date:</strong> {{ finding.finding_date }}</p>
+<p><strong>Assigned To:</strong> {{ finding.assigned_to.full_name if finding.assigned_to else 'Unassigned' }}</p>
+<p><strong>Status:</strong> {% if finding.is_closed %}<span class="badge bg-success">Closed</span>{% else %}<span class="badge bg-warning">Open</span>{% endif %}</p>
+<a href="{{ url_for('findings.edit', id=finding.id) }}" class="btn btn-primary">Edit</a>
+{% if not finding.is_closed %}<form method="POST" action="{{ url_for('findings.close_finding', id=finding.id) }}" style="display:inline;"><button type="submit" class="btn btn-success">Close Finding</button></form>{% endif %}
+</div></div>
+<h3>Actions</h3>
+<div class="card"><div class="card-body">
+{% for action in finding.finding_actions %}<p>{{ action.action }} - Assigned to: {{ action.assigned_to.full_name }}</p>{% endfor %}
+<form method="POST" action="{{ url_for('findings.create_action', finding_id=finding.id) }}">
+<input type="text" name="action" class="form-control mb-2" placeholder="Action description" required>
+<select name="assigned_to_id" class="form-select mb-2" required><option value="">Assign to...</option>{% for emp in finding.audit.audit_auditors %}<option value="{{ emp.auditor.employee.id }}">{{ emp.auditor.employee.full_name }}</option>{% endfor %}</select>
+<button type="submit" class="btn btn-primary">Add Action</button>
+</form>
+</div></div>
+{% endblock %}

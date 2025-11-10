@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Edit Auditor - Audit Manager{% endblock %}
+{% block content %}
+<h1>Edit Auditor</h1>
+<div class="card"><div class="card-body">
+<form method="POST">
+    <div class="mb-3"><label>Employee</label><input type="text" class="form-control" value="{{ auditor.employee.full_name }}" disabled></div>
+    <div class="mb-3"><label>Date Trained</label><input type="date" class="form-control" name="date_trained" value="{{ auditor.date_trained }}"></div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+</div></div>
+{% endblock %}

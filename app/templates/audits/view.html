@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ audit.audit_code }} - Audit Manager{% endblock %}
+{% block content %}
+<h1>{{ audit.audit_code }}</h1>
+<div class="card"><div class="card-body">
+<p><strong>Description:</strong> {{ audit.audit_description }}</p>
+<p><strong>Type:</strong> {{ audit.audit_type.name if audit.audit_type else 'N/A' }}</p>
+<p><strong>Status:</strong> {{ audit.audit_status.name if audit.audit_status else 'N/A' }}</p>
+<p><strong>Scheduled:</strong> {{ audit.scheduled_date }}</p>
+<a href="{{ url_for('audits.edit', id=audit.id) }}" class="btn btn-primary">Edit</a>
+<a href="{{ url_for('audits.list') }}" class="btn btn-secondary">Back</a>
+</div></div>
+{% endblock %}

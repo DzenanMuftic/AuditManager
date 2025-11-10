@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Auditor - Audit Manager{% endblock %}
+{% block content %}
+<h1>{{ auditor.employee.full_name }}</h1>
+<div class="card"><div class="card-body">
+<p><strong>Trained:</strong> {{ auditor.date_trained or 'Not set' }}</p>
+<a href="{{ url_for('auditors.edit', id=auditor.id) }}" class="btn btn-primary">Edit</a>
+</div></div>
+<h3 class="mt-4">Audits</h3>
+<div class="card"><div class="card-body">
+{% for audit in audits %}<p>{{ audit.audit_code }} - {{ audit.audit_description }}</p>{% endfor %}
+</div></div>
+{% endblock %}

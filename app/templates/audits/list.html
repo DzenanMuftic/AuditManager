@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Audits - Audit Manager{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1><span class="material-icons" style="font-size: 36px;">checklist</span> Audits</h1>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{{ url_for('audits.create') }}" class="btn btn-primary">
+            <span class="material-icons">add</span>New Audit
+        </a>
+    </div>
+</div>
+
+<!-- Search -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <form method="GET" class="input-group">
+            <input type="text" class="form-control" name="search" placeholder="Search audits..." value="{{ search }}">
+            <button class="btn btn-outline-secondary" type="submit">
+                <span class="material-icons">search</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<!-- Audits Table -->
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Description</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Scheduled</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for audit in audits.items %}
+                    <tr>
+                        <td><strong>{{ audit.audit_code }}</strong></td>
+                        <td>{{ audit.audit_description[:50] }}...</td>
+                        <td>{{ audit.audit_type.name if audit.audit_type else '-' }}</td>
+                        <td><span class="badge bg-info">{{ audit.audit_status.name if audit.audit_status else 'N/A' }}</span></td>
+                        <td>{{ audit.scheduled_date }}</td>
+                        <td>
+                            <a href="{{ url_for('audits.view', id=audit.id) }}" class="btn btn-sm btn-outline-primary">View</a>
+                            <a href="{{ url_for('audits.edit', id=audit.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if audits.pages > 1 %}
+        <nav>
+            <ul class="pagination">
+                {% if audits.has_prev %}
+                <li class="page-item"><a class="page-link" href="?page={{ audits.prev_num }}{% if search %}&search={{ search }}{% endif %}">Previous</a></li>
+                {% endif %}
+                {% for p in audits.iter_pages() %}
+                    {% if p %}
+                    <li class="page-item {% if p == audits.page %}active{% endif %}">
+                        <a class="page-link" href="?page={{ p }}{% if search %}&search={{ search }}{% endif %}">{{ p }}</a>
+                    </li>
+                    {% endif %}
+                {% endfor %}
+                {% if audits.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ audits.next_num }}{% if search %}&search={{ search }}{% endif %}">Next</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

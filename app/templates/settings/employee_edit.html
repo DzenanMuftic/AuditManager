@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Edit Employee{% endblock %}
+{% block content %}
+<h1>Edit Employee</h1>
+<div class="card"><div class="card-body">
+<form method="POST">
+    <div class="mb-3"><label>First Name</label><input type="text" class="form-control" name="first_name" value="{{ employee.first_name }}" required></div>
+    <div class="mb-3"><label>Last Name</label><input type="text" class="form-control" name="last_name" value="{{ employee.last_name }}" required></div>
+    <div class="mb-3"><label>Username</label><input type="text" class="form-control" name="username" value="{{ employee.username }}" required></div>
+    <div class="mb-3"><label>Email</label><input type="email" class="form-control" name="email" value="{{ employee.email }}" required></div>
+    <div class="mb-3"><label>New Password</label><input type="password" class="form-control" name="password"></div>
+    <div class="mb-3"><input type="checkbox" name="current" {% if employee.current %}checked{% endif %}> Active</div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+</div></div>
+{% endblock %}

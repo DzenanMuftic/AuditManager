@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create Finding - Audit Manager{% endblock %}
+{% block content %}
+<h1>Create New Finding</h1>
+<div class="card"><div class="card-body">
+<form method="POST">
+    <div class="mb-3"><label>Reference</label><input type="text" class="form-control" name="finding_reference" required></div>
+    <div class="mb-3"><label>Description</label><textarea class="form-control" name="finding_description" required></textarea></div>
+    <div class="mb-3"><label>Finding Date</label><input type="date" class="form-control" name="finding_date" required></div>
+    <div class="mb-3"><label>Target Resolution Date</label><input type="date" class="form-control" name="target_resolution_date" required></div>
+    <div class="mb-3"><label>Audit</label><select class="form-select" name="audit_id"><option value="">Select...</option>{% for a in audits %}<option value="{{ a.id }}">{{ a.audit_code }}</option>{% endfor %}</select></div>
+    <div class="mb-3"><label>Assign To</label><select class="form-select" name="assigned_to_id"><option value="">Select...</option>{% for e in employees %}<option value="{{ e.id }}">{{ e.full_name }}</option>{% endfor %}</select></div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
+</div></div>
+{% endblock %}

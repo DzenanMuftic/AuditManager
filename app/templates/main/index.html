@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Audit Manager{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h1><span class="material-icons" style="font-size: 36px;">dashboard</span> Dashboard</h1>
+        <p class="text-muted">Welcome back, {{ current_user.full_name }}!</p>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">{{ total_audits }}</h3>
+                        <p class="mb-0">Total Audits</p>
+                    </div>
+                    <span class="material-icons" style="font-size: 48px; opacity: 0.6;">checklist</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">{{ open_findings }}</h3>
+                        <p class="mb-0">Open Findings</p>
+                    </div>
+                    <span class="material-icons" style="font-size: 48px; opacity: 0.6;">bug_report</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">{{ my_findings }}</h3>
+                        <p class="mb-0">My Findings</p>
+                    </div>
+                    <span class="material-icons" style="font-size: 48px; opacity: 0.6;">person</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0">{{ my_actions }}</h3>
+                        <p class="mb-0">My Actions</p>
+                    </div>
+                    <span class="material-icons" style="font-size: 48px; opacity: 0.6;">task</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Access -->
+<div class="row mb-4">
+    <div class="col">
+        <h3>Quick Access</h3>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center py-4">
+                <span class="material-icons" style="font-size: 64px; color: var(--md-sys-color-primary);">checklist</span>
+                <h5 class="mt-3">Manage Audits</h5>
+                <p class="text-muted">Schedule and track audits</p>
+                <a href="{{ url_for('audits.list') }}" class="btn btn-primary">View Audits</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center py-4">
+                <span class="material-icons" style="font-size: 64px; color: var(--md-sys-color-primary);">person</span>
+                <h5 class="mt-3">My Findings</h5>
+                <p class="text-muted">View findings assigned to you</p>
+                <a href="{{ url_for('findings.my_findings') }}" class="btn btn-primary">View My Findings</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body text-center py-4">
+                <span class="material-icons" style="font-size: 64px; color: var(--md-sys-color-primary);">task</span>
+                <h5 class="mt-3">My Actions</h5>
+                <p class="text-muted">Track your corrective actions</p>
+                <a href="{{ url_for('findings.my_actions') }}" class="btn btn-primary">View My Actions</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Audits -->
+{% if recent_audits %}
+<div class="row">
+    <div class="col">
+        <h3>Recent Audits</h3>
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Audit Code</th>
+                                <th>Description</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Scheduled Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for audit in recent_audits %}
+                            <tr>
+                                <td>{{ audit.audit_code }}</td>
+                                <td>{{ audit.audit_description }}</td>
+                                <td>{{ audit.audit_type.name if audit.audit_type else '-' }}</td>
+                                <td>
+                                    <span class="badge bg-info">{{ audit.audit_status.name if audit.audit_status else 'N/A' }}</span>
+                                </td>
+                                <td>{{ audit.scheduled_date }}</td>
+                                <td>
+                                    <a href="{{ url_for('audits.view', id=audit.id) }}" class="btn btn-sm btn-outline-primary">
+                                        <span class="material-icons" style="font-size: 16px;">visibility</span>
+                                        View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

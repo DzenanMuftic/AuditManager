@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My Actions - Audit Manager{% endblock %}
+{% block content %}
+<h1>My Finding Actions</h1>
+<div class="card"><div class="card-body">
+<table class="table"><thead><tr><th>Finding</th><th>Action</th><th>Target Date</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>{% for action in actions.items %}<tr><td>{{ action.audit_finding.finding_reference }}</td><td>{{ action.action[:50] }}</td><td>{{ action.action_target_completion_date or 'Not set' }}</td><td>{% if action.is_completed %}<span class="badge bg-success">Complete</span>{% else %}<span class="badge bg-warning">Pending</span>{% endif %}</td><td>{% if not action.is_completed %}<form method="POST" action="{{ url_for('findings.complete_action', id=action.id) }}" style="display:inline;"><button type="submit" class="btn btn-sm btn-success">Complete</button></form>{% endif %}</td></tr>{% endfor %}</tbody>
+</table>
+</div></div>
+{% endblock %}

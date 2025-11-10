@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Settings - Audit Manager{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<div class="row g-4">
+    <div class="col-md-4"><div class="card"><div class="card-body text-center"><h5>Employees</h5><a href="{{ url_for('settings.employees') }}" class="btn btn-primary">Manage</a></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body text-center"><h5>Audit Types</h5><a href="{{ url_for('settings.audit_types') }}" class="btn btn-primary">Manage</a></div></div></div>
+    <div class="col-md-4"><div class="card"><div class="card-body text-center"><h5>Audit Statuses</h5><a href="{{ url_for('settings.audit_statuses') }}" class="btn btn-primary">Manage</a></div></div></div>
+</div>
+{% endblock %}

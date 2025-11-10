@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Edit Finding - Audit Manager{% endblock %}
+{% block content %}
+<h1>Edit Finding</h1>
+<div class="card"><div class="card-body">
+<form method="POST">
+    <div class="mb-3"><label>Reference</label><input type="text" class="form-control" name="finding_reference" value="{{ finding.finding_reference }}" required></div>
+    <div class="mb-3"><label>Description</label><textarea class="form-control" name="finding_description" required>{{ finding.finding_description }}</textarea></div>
+    <div class="mb-3"><label>Finding Date</label><input type="date" class="form-control" name="finding_date" value="{{ finding.finding_date }}" required></div>
+    <div class="mb-3"><label>Target Resolution Date</label><input type="date" class="form-control" name="target_resolution_date" value="{{ finding.target_resolution_date }}" required></div>
+    <div class="mb-3"><label>Assign To</label><select class="form-select" name="assigned_to_id"><option value="">Select...</option>{% for e in employees %}<option value="{{ e.id }}" {% if finding.assigned_to_id == e.id %}selected{% endif %}>{{ e.full_name }}</option>{% endfor %}</select></div>
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
+</div></div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Audit Statuses - Settings{% endblock %}
+{% block content %}
+<h1>Audit Statuses</h1>
+<div class="card mb-3"><div class="card-body">
+<form method="POST" action="{{ url_for('settings.create_audit_status') }}">
+    <div class="row"><div class="col-md-5"><input type="text" name="name" class="form-control" placeholder="Status name" required></div>
+    <div class="col-md-5"><input type="text" name="description" class="form-control" placeholder="Description"></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary">Add</button></div></div>
+</form>
+</div></div>
+<div class="card"><div class="card-body">
+<table class="table"><thead><tr><th>Name</th><th>Description</th><th>Actions</th></tr></thead>
+<tbody>{% for status in audit_statuses %}<tr><td>{{ status.name }}</td><td>{{ status.description }}</td><td><form method="POST" action="{{ url_for('settings.delete_audit_status', id=status.id) }}" style="display:inline;"><button type="submit" class="btn btn-sm btn-danger">Delete</button></form></td></tr>{% endfor %}</tbody>
+</table>
+</div></div>
+{% endblock %}

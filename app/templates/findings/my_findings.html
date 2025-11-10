@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}My Findings - Audit Manager{% endblock %}
+{% block content %}
+<h1>My Assigned Findings</h1>
+<div class="card"><div class="card-body">
+<table class="table"><thead><tr><th>Reference</th><th>Description</th><th>Date</th><th>Target Resolution</th><th>Actions</th></tr></thead>
+<tbody>{% for finding in findings.items %}<tr><td>{{ finding.finding_reference }}</td><td>{{ finding.finding_description[:50] }}</td><td>{{ finding.finding_date }}</td><td>{{ finding.target_resolution_date }}</td><td><a href="{{ url_for('findings.view', id=finding.id) }}" class="btn btn-sm btn-primary">View</a></td></tr>{% endfor %}</tbody>
+</table>
+</div></div>
+{% endblock %}
